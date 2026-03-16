@@ -1,0 +1,150 @@
+/* ============================================
+   INGREEDY – Auth Screen Styles
+   ============================================ */
+
+#screen-auth {
+  background: var(--bg-primary);
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+#auth-body {
+  width: 100%;
+  max-width: var(--max-width);
+  padding: env(safe-area-inset-top, 20px) var(--sp-5) var(--sp-8);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Brand */
+.auth-brand {
+  text-align: center;
+  padding: var(--sp-10) 0 var(--sp-6);
+  animation: splashLogo 0.8s var(--ease-bounce) both;
+}
+.auth-flame {
+  font-size: 3rem;
+  animation: flameFlicker 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 16px rgba(196,84,35,0.55));
+}
+.auth-logo-name {
+  font-family: var(--font-serif);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #fff 30%, var(--cta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: var(--sp-2) 0 var(--sp-1);
+}
+.auth-tagline {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Card */
+.auth-card {
+  background: var(--bg-secondary);
+  border-radius: var(--r-xl);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  animation: slideUp var(--duration-slow) var(--ease-smooth) 0.2s both;
+}
+
+/* Tabs */
+.auth-tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.auth-tab {
+  flex: 1;
+  padding: var(--sp-4);
+  text-align: center;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semi);
+  color: var(--text-muted);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all var(--duration-fast);
+  position: relative;
+}
+.auth-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 25%; right: 25%;
+  height: 2px;
+  background: var(--cta);
+  border-radius: var(--r-full);
+  transform: scaleX(0);
+  transition: transform var(--duration-base) var(--ease-smooth);
+}
+.auth-tab.active { color: var(--cta); }
+.auth-tab.active::after { transform: scaleX(1); }
+
+/* Form */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+}
+
+/* Password wrap */
+.pw-wrap {
+  position: relative;
+}
+.pw-wrap .input-field { padding-right: 44px; }
+.pw-eye {
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px;
+  opacity: 0.6;
+  transition: opacity var(--duration-fast);
+}
+.pw-eye:hover { opacity: 1; }
+
+/* Error */
+.auth-error {
+  min-height: 18px;
+  font-size: var(--fs-xs);
+  color: var(--danger);
+  font-weight: var(--fw-medium);
+  padding: 0 2px;
+  animation: fadeIn 0.2s both;
+}
+
+/* Divider */
+.auth-divider {
+  display: flex; align-items: center; gap: var(--sp-3);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+.auth-divider::before, .auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+}
+
+/* Select field */
+select.input-field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23AE9579' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+select.input-field option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
